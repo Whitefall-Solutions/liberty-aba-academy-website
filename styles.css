@@ -721,6 +721,8 @@ section { padding: var(--section-pad) 60px; }
   color: rgba(255, 255, 255, 0.8);
 }
 
+.contact-item--top { align-items: flex-start; }
+
 .contact-icon {
   width: 40px;
   height: 40px;
@@ -731,6 +733,15 @@ section { padding: var(--section-pad) 60px; }
   justify-content: center;
   font-size: 16px;
   flex-shrink: 0;
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
+  column-gap: 16px;
+  row-gap: 3px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .contact-form-wrap {
