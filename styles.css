@@ -170,32 +170,11 @@ nav.scrolled {
     justify-content: center;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(145deg, #f0f4ff 0%, #e8f7f6 50%, #f5f0ff 100%);
+    background: linear-gradient(160deg, #ddeeff 0%, #d6f0ed 30%, #e8e4f8 65%, #f0ecff 100%);
     padding: 100px 60px 80px;
     gap: 40px;
 }
 
-.hero-bg-shape {
-    position: absolute;
-    top: -200px;
-    right: -200px;
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(91, 155, 213, 0.12) 0%, rgba(78, 184, 176, 0.08) 50%, transparent 70%);
-    pointer-events: none;
-}
-
-.hero-bg-shape-2 {
-    position: absolute;
-    bottom: -100px;
-    left: -100px;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #7a6bbd 0%, transparent 70%);
-    pointer-events: none;
-}
 
 .hero-content {
     max-width: 620px;
