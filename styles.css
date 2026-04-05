@@ -183,7 +183,7 @@ nav.scrolled {
 .hero {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     position: relative;
     overflow: hidden;
@@ -194,7 +194,6 @@ nav.scrolled {
 
 
 .hero-content {
-    max-width: 620px;
     width: 100%;
     position: relative;
     z-index: 2;
@@ -239,7 +238,6 @@ nav.scrolled {
     color: var(--text-muted);
     margin-bottom: 40px;
     font-weight: 300;
-    max-width: 520px;
 }
 
 .hero-actions {
@@ -288,6 +286,7 @@ nav.scrolled {
     position: relative;
     width: 100%;
     max-width: 420px;
+    align-self: center;
     z-index: 2;
     animation: fadeIn 0.8s ease both 0.2s;
 }
