@@ -8,7 +8,7 @@
     --gold: #f0b429;
     --light-bg: #f8f9fc;
     --text: #2c3e50;
-    --text-muted: #6b7c93;
+    --text-muted: #546272;
     --white: #ffffff;
     --section-pad: 96px;
 }
@@ -575,8 +575,8 @@ section {
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--teal);
-    border: 1px solid var(--teal);
+    color: var(--teal-accessible);
+    border: 1px solid var(--teal-accessible);
     padding: 4px 12px;
     border-radius: 20px;
 }
