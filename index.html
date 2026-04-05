@@ -17,6 +17,10 @@
     <nav id="nav" aria-label="Main navigation">
         <a class="nav-logo" href="#">
             <img src="images/LibertyABAAcademyLogo.jpg" alt="Liberty ABA Academy"/>
+            <div class="nav-wordmark">
+                <span class="top">Liberty ABA Academy</span>
+                <span class="bottom">Grapevine, Texas</span>
+            </div>
         </a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
             <span></span>
@@ -38,10 +42,7 @@
     </div>
     <!-- HERO -->
     <section class="hero" id="home">
-                        <div class="hero-content">
-<!--            <div class="hero-image">-->
-<!--                <img alt="Liberty ABA Academy" src="images/LibertyABAAcademyLogo.jpg"/>-->
-<!--            </div>-->
+        <div class="hero-content">
             <div class="hero-eyebrow">Grapevine, TX</div>
             <h1>Every child<br/>deserves to <em>thrive.</em></h1>
             <p class="hero-sub">Liberty ABA Academy provides evidence-based therapy for children with autism in a warm,
@@ -285,12 +286,12 @@
                     </summary>
                     <div class="contact-map">
                         <iframe
-                            title="Liberty ABA Academy location map"
-                            lang="en"
-                            src="https://www.openstreetmap.org/export/embed.html?bbox=-97.1181%2C32.9143%2C-97.0381%2C32.9543&amp;layer=mapnik&amp;marker=32.9343%2C-97.0781"
-                            allowfullscreen
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
+                                title="Liberty ABA Academy location map"
+                                lang="en"
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=-97.1181%2C32.9143%2C-97.0381%2C32.9543&amp;layer=mapnik&amp;marker=32.9343%2C-97.0781"
+                                allowfullscreen
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
                         <a class="map-open-link"
                            href="https://maps.google.com/?q=32.9343,-97.0781"
@@ -324,20 +325,24 @@
               action="https://formsubmit.co/peter.karaganis@gmail.com"
               method="POST">
             <input type="hidden" name="_subject" value="Tour Request — Liberty ABA Academy"/>
-            <input type="hidden" name="_next" value="https://code-adept-technologies.github.io/liberty-aba-academy-website/?submitted=true#contact"/>
+            <input type="hidden" name="_next"
+                   value="https://code-adept-technologies.github.io/liberty-aba-academy-website/?submitted=true#contact"/>
             <input type="hidden" name="_captcha" value="false"/>
             <h3>Request a Tour</h3>
             <div class="form-group">
                 <label for="parent-name">Parent / Guardian Name</label>
-                <input id="parent-name" name="Parent Name" placeholder="Your full name" type="text" autocomplete="name" required/>
+                <input id="parent-name" name="Parent Name" placeholder="Your full name" type="text" autocomplete="name"
+                       required/>
             </div>
             <div class="form-group">
                 <label for="phone">Phone Number</label>
-                <input id="phone" name="Phone Number" placeholder="(817) 555-0000" type="tel" autocomplete="tel" pattern="\(\d{3}\) \d{3}-\d{4}"/>
+                <input id="phone" name="Phone Number" placeholder="(817) 555-0000" type="tel" autocomplete="tel"
+                       pattern="\(\d{3}\) \d{3}-\d{4}"/>
             </div>
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input id="email" name="Email Address" placeholder="you@email.com" type="email" autocomplete="email" required/>
+                <input id="email" name="Email Address" placeholder="you@email.com" type="email" autocomplete="email"
+                       required/>
             </div>
             <div class="form-group">
                 <label for="child-age">Child's Age</label>
@@ -355,10 +360,11 @@
                 <option>Yes</option>
                 <option>No</option>
             </select></div>
-            <div class="form-group"><label for="insurance-provider">Insurance Provider</label><input id="insurance-provider"
-                                                                                            placeholder="e.g., Blue Cross, Aetna, UnitedHealthcare"
-                                                                                            name="Insurance Provider"
-                                                                                            type="text" autocomplete="organization"/></div>
+            <div class="form-group"><label for="insurance-provider">Insurance Provider</label><input
+                    id="insurance-provider"
+                    placeholder="e.g., Blue Cross, Aetna, UnitedHealthcare"
+                    name="Insurance Provider"
+                    type="text" autocomplete="organization"/></div>
             <div class="form-group">
                 <label for="message">How Can We Help?</label>
                 <textarea id="message" name="Message" autocomplete="off"
@@ -371,7 +377,7 @@
 <!-- FOOTER -->
 <footer>
     <div class="footer-logo">
-        <img alt="Liberty ABA Academy" src="images/LibertyABAAcademyLogo.jpg" />
+        <img alt="Liberty ABA Academy" src="images/LibertyABAAcademyLogo.jpg"/>
         <div>
             <div style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.8); letter-spacing:0.08em;">LIBERTY
                 ABA ACADEMY
@@ -386,16 +392,18 @@
     </div>
 </footer>
 <div class="footer-disclaimer">
-    <p> Liberty ABA Academy is not a medical provider and does not provide diagnosis or medical treatment. ABA therapy is
-    provided by credentialed behavior analysts. Individual outcomes may vary. This website does not constitute a
-    guarantee of services or outcomes.</p>
+    <p> Liberty ABA Academy is not a medical provider and does not provide diagnosis or medical treatment. ABA therapy
+        is
+        provided by credentialed behavior analysts. Individual outcomes may vary. This website does not constitute a
+        guarantee of services or outcomes.</p>
 </div>
 <!-- SUBMISSION SUCCESS MODAL -->
 <div class="modal-backdrop" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-card">
         <div class="modal-icon">✓</div>
         <h2 class="modal-title" id="modal-title">Request Received!</h2>
-        <p class="modal-body">Thank you for reaching out to Liberty ABA Academy. A member of our team will be in touch within one business day.</p>
+        <p class="modal-body">Thank you for reaching out to Liberty ABA Academy. A member of our team will be in touch
+            within one business day.</p>
         <button class="modal-close btn-primary" id="modal-close">Close</button>
     </div>
 </div>

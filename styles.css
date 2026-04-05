@@ -77,10 +77,10 @@ nav.scrolled {
 
 .nav-wordmark .top {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
+    font-size: 36px;
     font-weight: 600;
     color: var(--navy);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
@@ -120,6 +120,7 @@ nav.scrolled {
     padding: 10px 26px;
     border-radius: 4px;
     font-size: 17px;
+    white-space: nowrap;
     transition: background 0.2s !important;
 }
 
@@ -1119,6 +1120,10 @@ footer a:hover {
 @media (max-width: 1024px) {
     nav {
         padding: 16px 32px;
+    }
+
+    .nav-wordmark {
+        display: none;
     }
 
     section {
