@@ -46,7 +46,7 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 60px;
+    padding: 6px 60px;
     background: #ffffff;
     border-bottom: 1px solid rgba(91, 77, 138, 0.1);
     transition: box-shadow 0.3s;
@@ -64,7 +64,7 @@ nav.scrolled {
 }
 
 .nav-logo img {
-    height: 72px;
+    height: 92px;
     width: auto;
 }
 
