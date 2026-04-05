@@ -1022,6 +1022,70 @@ footer a:hover {
     line-height: 1.6;
 }
 
+/* ─── Success Modal ─── */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 24, 36, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+    animation: fadeIn 0.2s ease both;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 48px 40px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(14, 24, 36, 0.3);
+    animation: fadeUp 0.3s ease both;
+}
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--teal-accessible);
+    color: var(--white);
+    font-size: 28px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+
+.modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 16px;
+}
+
+.modal-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.modal-close {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+    cursor: pointer;
+}
+
 /* ─── Gold Divider ─── */
 .gold-divider {
     width: 48px;

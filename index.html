@@ -324,7 +324,7 @@
               action="https://formsubmit.co/peter.karaganis@gmail.com"
               method="POST">
             <input type="hidden" name="_subject" value="Tour Request — Liberty ABA Academy"/>
-            <input type="hidden" name="_next" value="https://code-adept-technologies.github.io/liberty-aba-academy-website/#contact"/>
+            <input type="hidden" name="_next" value="https://code-adept-technologies.github.io/liberty-aba-academy-website/?submitted=true#contact"/>
             <input type="hidden" name="_captcha" value="false"/>
             <h3>Request a Tour</h3>
             <div class="form-group">
@@ -390,38 +390,16 @@
     provided by credentialed behavior analysts. Individual outcomes may vary. This website does not constitute a
     guarantee of services or outcomes.</p>
 </div>
-<script>
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 20);
-    });
+<!-- SUBMISSION SUCCESS MODAL -->
+<div class="modal-backdrop" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+        <div class="modal-icon">✓</div>
+        <h2 class="modal-title" id="modal-title">Request Received!</h2>
+        <p class="modal-body">Thank you for reaching out to Liberty ABA Academy. A member of our team will be in touch within one business day.</p>
+        <button class="modal-close btn-primary" id="modal-close">Close</button>
+    </div>
+</div>
 
-    const toggle = document.getElementById('nav-toggle');
-    const navLinks = document.getElementById('nav-links');
-
-    toggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('open');
-        toggle.classList.toggle('open', isOpen);
-        toggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            toggle.classList.remove('open');
-            toggle.setAttribute('aria-expanded', 'false');
-        });
-    });
-
-    const phoneInput = document.getElementById('phone');
-    phoneInput.addEventListener('input', () => {
-        const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
-        let formatted = '';
-        if (digits.length > 0) formatted = '(' + digits.slice(0, 3);
-        if (digits.length >= 4) formatted += ') ' + digits.slice(3, 6);
-        if (digits.length >= 7) formatted += '-' + digits.slice(6, 10);
-        phoneInput.value = formatted;
-    });
-</script>
+<script src="main.js"></script>
 </body>
 </html>
