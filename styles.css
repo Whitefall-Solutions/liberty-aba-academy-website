@@ -265,15 +265,15 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(30, 45, 74, 0.08); }
 .hero-image {
   position: relative;
   width: 100%;
-  max-width: 240px;
+  max-width: 420px;
   z-index: 2;
-  animation: fadeIn 0.8s ease both;
+  animation: fadeIn 0.8s ease both 0.2s;
 }
 
 .hero-image img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 30px 60px rgba(30, 45, 74, 0.12));
+  mix-blend-mode: multiply;
 }
 
 .trust-bar {
@@ -874,7 +874,7 @@ footer a:hover { color: var(--teal); }
   }
 
   .hero-image {
-    max-width: 200px;
+    max-width: 340px;
   }
 
   .philosophy { gap: 48px; }
@@ -937,7 +937,7 @@ footer a:hover { color: var(--teal); }
     min-height: auto;
   }
 
-  .hero-image { max-width: 180px; }
+  .hero-image { max-width: 280px; }
 
   .hero h1 { font-size: clamp(38px, 10vw, 56px); }
 
