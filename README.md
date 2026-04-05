@@ -6,13 +6,13 @@ A static marketing website for **Liberty ABA Academy**, an Applied Behavior Anal
 
 ## Architecture Overview
 
-The site is a single-file static HTML page (`index.html`) with no build toolchain or external dependencies. All CSS is embedded in `<style>` tags within the HTML file. Minimal JavaScript handles scroll-based navigation behavior. Fonts are loaded from Google Fonts CDN.
+The site is a single-page static website (`index.html`) with an external stylesheet (`styles.css`). No build toolchain or package manager is required. Minimal JavaScript handles scroll-based navigation behavior and the mobile hamburger menu. Fonts are loaded from Google Fonts CDN.
 
 **Design system highlights:**
 - CSS custom properties for the color palette (navy, violet, blue, teal, gold)
 - Cormorant Garamond (serif) for headings; DM Sans (sans-serif) for body copy
-- Keyframe animations (`fadeUp`, `fadeIn`) and backdrop blur effects
-- Anchor-based in-page navigation
+- Fully responsive layout with breakpoints at 1024px, 768px, and 480px
+- Anchor-based in-page navigation with fixed nav offset handling
 
 ---
 
@@ -50,26 +50,18 @@ There is currently no automated test suite. Manual browser testing across viewpo
 
 ---
 
-## Deployment Notes
+## Deployment
 
-The site is a single static file and can be deployed to any static hosting platform:
+The site is hosted on **GitHub Pages** from the `develop` branch.
 
-- **Azure Static Web Apps** (preferred for CEC-aligned deployments)
-- GitHub Pages, Netlify, or any CDN-backed blob storage (Azure Blob + Static Website)
+To deploy, merge changes into `develop` and push. GitHub Pages will serve the updated site automatically from the repository root.
 
-Deployment consists of uploading `index.html` (and any future assets) to the hosting target. No build step is required.
-
----
-
-## Azure Resources
-
-| Resource | Purpose |
-|---|---|
-| Azure Static Web Apps *(planned)* | Static site hosting and global CDN delivery |
+No build step is required — all files are served as-is.
 
 ---
 
 ## Links
 
 - **Repository:** [Code-Adept-Technologies/liberty-aba-academy-website](https://github.com/Code-Adept-Technologies/liberty-aba-academy-website)
+- **Live Site:** [https://code-adept-technologies.github.io/liberty-aba-academy-website](https://code-adept-technologies.github.io/liberty-aba-academy-website)
 - **Contact listed on site:** christa@LibertyABAAcademy.com
