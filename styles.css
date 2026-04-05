@@ -162,9 +162,25 @@ nav.scrolled {
     transform: translateY(-8px) rotate(-45deg);
 }
 
+/* ─── Site Banner ─── */
+.site-banner {
+    margin-top: 80px;
+    width: 100%;
+    max-height: 480px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.site-banner img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
 /* ─── Hero ─── */
 .hero {
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -172,7 +188,7 @@ nav.scrolled {
     position: relative;
     overflow: hidden;
     background: linear-gradient(160deg, #ddeeff 0%, #d6f0ed 30%, #e8e4f8 65%, #f0ecff 100%);
-    padding: 100px 60px 80px;
+    padding: 60px 60px 80px;
     gap: 40px;
 }
 
@@ -969,8 +985,12 @@ footer a:hover {
         padding: 72px 40px;
     }
 
+    .site-banner img {
+        height: 360px;
+    }
+
     .hero {
-        padding: 100px 40px 72px;
+        padding: 48px 40px 72px;
     }
 
     .hero-image {
@@ -1062,9 +1082,16 @@ footer a:hover {
     }
 
     /* Hero */
+    .site-banner {
+        margin-top: 64px;
+    }
+
+    .site-banner img {
+        height: 240px;
+    }
+
     .hero {
-        padding: 100px 24px 64px;
-        min-height: auto;
+        padding: 40px 24px 64px;
     }
 
     .hero-image {
