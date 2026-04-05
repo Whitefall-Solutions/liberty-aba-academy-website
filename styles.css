@@ -20,7 +20,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 108px;
 }
 
 body {
@@ -346,7 +346,7 @@ nav.scrolled {
 /* ─── Sections (shared) ─── */
 section {
     padding: var(--section-pad) 60px;
-    scroll-margin-top: 88px;
+    scroll-margin-top: 108px;
 }
 
 .section-label {
