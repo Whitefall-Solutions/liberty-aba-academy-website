@@ -307,19 +307,19 @@
             <h3>Request a Tour</h3>
             <div class="form-group">
                 <label for="parent-name">Parent / Guardian Name</label>
-                <input id="parent-name" placeholder="Your full name" type="text"/>
+                <input id="parent-name" placeholder="Your full name" type="text" autocomplete="name"/>
             </div>
             <div class="form-group">
                 <label for="phone">Phone Number</label>
-                <input id="phone" placeholder="(817) 555-0000" type="tel"/>
+                <input id="phone" placeholder="(817) 555-0000" type="tel" autocomplete="tel"/>
             </div>
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input id="email" placeholder="you@email.com" type="email"/>
+                <input id="email" placeholder="you@email.com" type="email" autocomplete="email"/>
             </div>
             <div class="form-group">
                 <label for="child-age">Child's Age</label>
-                <select id="child-age">
+                <select id="child-age" autocomplete="off">
                     <option value="">Select age range</option>
                     <option>2–4 years</option>
                     <option>5–8 years</option>
@@ -328,17 +328,17 @@
                 </select>
             </div>
             <div class="form-group"><label for="asd-diagnosis">Does your child have an ASD diagnosis?</label><select
-                    id="asd-diagnosis">
+                    id="asd-diagnosis" autocomplete="off">
                 <option value="">Select</option>
                 <option>Yes</option>
                 <option>No</option>
             </select></div>
             <div class="form-group"><label for="insurance-provider">Insurance Provider</label><input id="insurance-provider"
                                                                                             placeholder="e.g., Blue Cross, Aetna, UnitedHealthcare"
-                                                                                            type="text"/></div>
+                                                                                            type="text" autocomplete="organization"/></div>
             <div class="form-group">
                 <label for="message">How Can We Help?</label>
-                <textarea id="message"
+                <textarea id="message" autocomplete="off"
                           placeholder="Tell us a little about your child and what you're hoping to address..."></textarea>
             </div>
             <button class="form-submit">Send My Request</button>
