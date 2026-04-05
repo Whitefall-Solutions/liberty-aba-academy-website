@@ -149,11 +149,14 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(30, 45, 74, 0.08); }
 .hero {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   position: relative;
   overflow: hidden;
   background: linear-gradient(145deg, #f0f4ff 0%, #e8f7f6 50%, #f5f0ff 100%);
-  padding: 120px 60px 80px;
+  padding: 100px 60px 80px;
+  gap: 40px;
 }
 
 .hero-bg-shape {
@@ -176,9 +179,10 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(30, 45, 74, 0.08); }
 
 .hero-content {
   max-width: 620px;
+  width: 100%;
   position: relative;
   z-index: 2;
-  animation: fadeUp 0.9s ease both;
+  animation: fadeUp 0.9s ease both 0.2s;
 }
 
 .hero-eyebrow {
@@ -259,13 +263,11 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(30, 45, 74, 0.08); }
 .btn-secondary:hover { background: var(--navy); color: var(--white); }
 
 .hero-image {
-  position: absolute;
-  right: 60px;
-  bottom: 0;
-  width: 42%;
-  max-width: 540px;
-  z-index: 1;
-  animation: fadeIn 1.2s ease both 0.3s;
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  z-index: 2;
+  animation: fadeIn 0.8s ease both;
 }
 
 .hero-image img {
@@ -872,8 +874,7 @@ footer a:hover { color: var(--teal); }
   }
 
   .hero-image {
-    width: 40%;
-    right: 40px;
+    max-width: 200px;
   }
 
   .philosophy { gap: 48px; }
@@ -936,7 +937,7 @@ footer a:hover { color: var(--teal); }
     min-height: auto;
   }
 
-  .hero-image { display: none; }
+  .hero-image { max-width: 180px; }
 
   .hero h1 { font-size: clamp(38px, 10vw, 56px); }
 
