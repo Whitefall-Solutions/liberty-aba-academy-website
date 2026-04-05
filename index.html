@@ -277,10 +277,26 @@
             <p class="section-intro">The first step is a conversation. Reach out and our team will respond within one
                 business day — no obligation, no pressure.</p>
             <div class="contact-details">
-                <div class="contact-item">
-                    <div class="contact-icon">📍</div>
-                    <span>123 Sample Street, Suite 100<br/>Grapevine, TX 76101</span>
-                </div>
+                <details class="contact-item contact-item--map">
+                    <summary>
+                        <div class="contact-icon">📍</div>
+                        <span>123 Sample Street, Suite 100<br/>Grapevine, TX 76101</span>
+                        <span class="map-toggle-hint"></span>
+                    </summary>
+                    <div class="contact-map">
+                        <iframe
+                            title="Liberty ABA Academy location map"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=-97.1181%2C32.9143%2C-97.0381%2C32.9543&amp;layer=mapnik&amp;marker=32.9343%2C-97.0781"
+                            allowfullscreen
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <a class="map-open-link"
+                           href="https://maps.google.com/?q=32.9343,-97.0781"
+                           target="_blank"
+                           rel="noopener noreferrer">Open in maps ↗</a>
+                    </div>
+                </details>
                 <div class="contact-item">
                     <div class="contact-icon">📞</div>
                     <span>(817) 555-0100</span>
@@ -303,23 +319,28 @@
                 </div>
             </div>
         </div>
-        <div class="contact-form-wrap">
+        <form class="contact-form-wrap"
+              action="https://formsubmit.co/peter.karaganis@gmail.com"
+              method="POST">
+            <input type="hidden" name="_subject" value="Tour Request — Liberty ABA Academy"/>
+            <input type="hidden" name="_next" value="https://code-adept-technologies.github.io/liberty-aba-academy-website/#contact"/>
+            <input type="hidden" name="_captcha" value="false"/>
             <h3>Request a Tour</h3>
             <div class="form-group">
                 <label for="parent-name">Parent / Guardian Name</label>
-                <input id="parent-name" placeholder="Your full name" type="text" autocomplete="name"/>
+                <input id="parent-name" name="Parent Name" placeholder="Your full name" type="text" autocomplete="name" required/>
             </div>
             <div class="form-group">
                 <label for="phone">Phone Number</label>
-                <input id="phone" placeholder="(817) 555-0000" type="tel" autocomplete="tel"/>
+                <input id="phone" name="Phone Number" placeholder="(817) 555-0000" type="tel" autocomplete="tel" pattern="\(\d{3}\) \d{3}-\d{4}"/>
             </div>
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input id="email" placeholder="you@email.com" type="email" autocomplete="email"/>
+                <input id="email" name="Email Address" placeholder="you@email.com" type="email" autocomplete="email" required/>
             </div>
             <div class="form-group">
                 <label for="child-age">Child's Age</label>
-                <select id="child-age" autocomplete="off">
+                <select id="child-age" name="Child's Age" autocomplete="off">
                     <option value="">Select age range</option>
                     <option>2–4 years</option>
                     <option>5–8 years</option>
@@ -328,21 +349,22 @@
                 </select>
             </div>
             <div class="form-group"><label for="asd-diagnosis">Does your child have an ASD diagnosis?</label><select
-                    id="asd-diagnosis" autocomplete="off">
+                    id="asd-diagnosis" name="ASD Diagnosis" autocomplete="off">
                 <option value="">Select</option>
                 <option>Yes</option>
                 <option>No</option>
             </select></div>
             <div class="form-group"><label for="insurance-provider">Insurance Provider</label><input id="insurance-provider"
                                                                                             placeholder="e.g., Blue Cross, Aetna, UnitedHealthcare"
+                                                                                            name="Insurance Provider"
                                                                                             type="text" autocomplete="organization"/></div>
             <div class="form-group">
                 <label for="message">How Can We Help?</label>
-                <textarea id="message" autocomplete="off"
+                <textarea id="message" name="Message" autocomplete="off"
                           placeholder="Tell us a little about your child and what you're hoping to address..."></textarea>
             </div>
-            <button class="form-submit">Send My Request</button>
-        </div>
+            <button type="submit" class="form-submit">Send My Request</button>
+        </form>
     </section>
 </main>
 <!-- FOOTER -->
@@ -388,6 +410,16 @@
             toggle.classList.remove('open');
             toggle.setAttribute('aria-expanded', 'false');
         });
+    });
+
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', () => {
+        const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        let formatted = '';
+        if (digits.length > 0) formatted = '(' + digits.slice(0, 3);
+        if (digits.length >= 4) formatted += ') ' + digits.slice(3, 6);
+        if (digits.length >= 7) formatted += '-' + digits.slice(6, 10);
+        phoneInput.value = formatted;
     });
 </script>
 </body>
