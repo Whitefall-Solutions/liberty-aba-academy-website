@@ -20,6 +20,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
 }
 
 body {
@@ -330,6 +331,7 @@ nav.scrolled {
 /* ─── Sections (shared) ─── */
 section {
     padding: var(--section-pad) 60px;
+    scroll-margin-top: 88px;
 }
 
 .section-label {
@@ -1006,6 +1008,10 @@ footer a:hover {
         --section-pad: 64px;
     }
 
+    html {
+        scroll-padding-top: 80px;
+    }
+
     /* Nav */
     nav {
         padding: 16px 24px;
@@ -1081,6 +1087,7 @@ footer a:hover {
     /* Sections */
     section {
         padding: var(--section-pad) 24px;
+        scroll-margin-top: 80px;
     }
 
     /* Philosophy */
