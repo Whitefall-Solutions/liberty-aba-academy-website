@@ -550,7 +550,7 @@ section {
     font-family: 'Cormorant Garamond', serif;
     font-size: 48px;
     font-weight: 300;
-    color: rgba(91, 77, 138, 0.12);
+    color: var(--navy);
     line-height: 1;
     margin-bottom: 16px;
 }
