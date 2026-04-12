@@ -496,63 +496,33 @@ section {
 }
 
 .philosophy-pillars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
     margin-top: 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .pillar {
-    background: rgba(91, 77, 138, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 8px;
-    padding: 28px;
-    transition: background 0.2s, transform 0.2s;
-}
-
-.pillar:hover {
-    background: rgba(91, 77, 138, 0.28);
-    transform: translateY(-1px);
-}
-
-.pillar-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(252, 204, 104, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
-}
-
-.pillar-icon.star-icon::before {
-    content: '';
-    width: 18px;
-    height: 18px;
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%23fccc68' d='M32 4l8.2 17.1 18.8 2.7-13.6 13.3 3.2 18.7L32 47.7 15.4 55.8l3.2-18.7L5 23.8l18.8-2.7z'/></svg>");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    display: block;
-    filter: drop-shadow(0 2px 6px rgba(30, 45, 74, 0.12));
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    align-items: baseline;
 }
 
 .pillar h4 {
     font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--white);
-    margin-bottom: 8px;
+    color: var(--teal);
     letter-spacing: 0.03em;
 }
 
 .pillar p {
-    font-size: 13px;
-    line-height: 1.65;
-    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.65);
 }
 
 .philosophy-visual {
@@ -1528,8 +1498,9 @@ footer a:hover {
         gap: 48px;
     }
 
-    .philosophy-pillars {
+    .pillar {
         grid-template-columns: 1fr;
+        gap: 8px;
     }
 
     .philosophy-card {
@@ -1598,6 +1569,14 @@ footer a:hover {
 
     .team-grid {
         grid-template-columns: 1fr;
+    }
+
+    .team-combined-bios {
+        grid-template-columns: 1fr;
+    }
+
+    .team-bio-divider {
+        display: none;
     }
 
     .ins-list {
