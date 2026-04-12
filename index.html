@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap"
           rel="stylesheet"/>
     <link rel="stylesheet" href="styles.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <link rel="icon" href="favicon.ico"/>
 </head>
 <body>
@@ -36,6 +37,21 @@
         </ul>
     </nav>
 </header>
+<div class="bg-stars" aria-hidden="true">
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+    <span class="bg-star"></span>
+</div>
 <main>
     <div class="site-banner">
         <img src="images/child-with-blocks.jpg" alt="Child playing with blocks at Liberty ABA Academy"/>
@@ -44,8 +60,8 @@
     <section class="hero" id="home">
         <div class="hero-content">
             <div class="hero-eyebrow">Grapevine, TX</div>
-            <h1>Wherever your family is on this journey, we walk with you from here.</h1>
-            <p class="hero-sub">Connection (not compliance) based learning.</p>
+            <h1>Every child<br/>deserves to <em>thrive.</em></h1>
+            <p class="hero-sub">Liberty ABA Academy provides evidence-based therapy for children with autism in a warm, structured environment — helping families move forward with confidence and clarity.</p>
             <div class="hero-actions">
                 <a class="btn-primary" href="#contact">Schedule a Tour</a>
                 <a class="btn-secondary" href="#services">Learn About Our Services</a>
@@ -70,10 +86,8 @@
     <section class="philosophy" id="about">
         <div>
             <div class="section-label">Our Philosophy</div>
-            <h2 class="section-title">We Meet Every Family where they are</h2>
-            <p class="section-intro">At Liberty ABA Academy, we believe every child is capable of growth. Our approach
-                is grounded in science, guided by compassion, and shaped around the individual needs of each child and
-                family we serve.</p>
+            <h2 class="section-title">Wherever your family is on this journey, we walk with you from here.</h2>
+            <p class="section-intro">Connection (not compliance) based learning.</p>
             <div class="philosophy-pillars">
                 <div class="pillar">
                     <div class="pillar-icon star-icon"></div>
@@ -166,13 +180,48 @@
             </div>
         </div>
     </section>
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-label">Testimonials</div>
+        <h2 class="section-title">What families are saying</h2>
+        <div class="testimonial-carousel" aria-live="polite">
+            <div class="testimonial-track">
+                <div class="testimonial-slide active">
+                    <blockquote>
+                        <p>"We had the privilege of working with Christa, our BCBA for three years, and she made an incredible impact on our family. As parents of autistic triplets, we felt overwhelmed at first, but she guided us with compassion, patience, and expertise.</p>
+                        <p>She was wonderful with our boys in the clinic and went above and beyond by helping us navigate real-life situations, including supporting us during meetings at their new elementary school.</p>
+                        <p>We are so grateful for her care and dedication — any family would be lucky to work with her."</p>
+                    </blockquote>
+                    <div class="testimonial-attribution">— Parent of autistic triplets</div>
+                </div>
+                <div class="testimonial-slide">
+                    <blockquote>
+                        <p>"Christa Stapleton has been an absolute blessing to our family. After touring numerous ABA clinics, I instantly knew Christa was the right fit for our family. As an experienced BCBA, she helped my son build critical life skills that have transformed his daily life.</p>
+                        <p>Christa showed compassion and genuine care for my son that made us feel supported every step of the way. Thanks to her dedication and guidance, he is now thriving in a general education classroom with little to no assistance needed.</p>
+                        <p>Christa's consistent communication, encouragement, and personalized approach to ABA made all the difference, and the progress we've seen has been life changing. We are forever grateful for the impact she's had on our son and our entire family."</p>
+                    </blockquote>
+                    <div class="testimonial-attribution">— Parent of a son in ABA therapy</div>
+                </div>
+                <div class="testimonial-slide">
+                    <blockquote>
+                        <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+                    </blockquote>
+                    <div class="testimonial-attribution">— Placeholder Family</div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <button class="testimonial-dot active" aria-label="Testimonial 1"></button>
+                <button class="testimonial-dot" aria-label="Testimonial 2"></button>
+                <button class="testimonial-dot" aria-label="Testimonial 3"></button>
+            </div>
+        </div>
+    </section>
     <!-- TEAM -->
     <section class="team" id="team">
         <div class="team-header">
-            <div>
-                <div class="section-label">Our Team</div>
-                <h2 class="section-title">Experienced, credentialed, and genuinely invested</h2>
-            </div>
+            <div class="section-label">Our Team</div>
+            <h2 class="section-title">Experienced, credentialed, and genuinely invested</h2>
             <p class="section-intro">Every member of our team is trained in Applied Behavior Analysis and committed to
                 the families we serve. Our clinical staff hold active certifications and pursue ongoing education to
                 stay current in the field.</p>
@@ -223,6 +272,61 @@
             </div>
         </div>
     </section>
+    <!-- TEAM DUPLICATE -->
+    <section class="team" id="team-2">
+        <div class="team-header">
+            <div class="section-label">Our Team</div>
+            <h2 class="section-title">Experienced, credentialed, and genuinely invested</h2>
+            <p class="section-intro">Every member of our team is trained in Applied Behavior Analysis and committed to
+                the families we serve. Our clinical staff hold active certifications and pursue ongoing education to
+                stay current in the field.</p>
+        </div>
+        <div class="team-combined-card">
+            <div class="team-combined-photo">
+                <img src="images/team-together.jpg" alt="Christa and Jeff Stapleton">
+            </div>
+            <div class="team-combined-bios">
+                <div class="team-bio">
+                    <h3>Christa Stapleton, MS, BCBA</h3>
+                    <div class="team-role">Clinical Director / Co-Founder</div>
+                    <p>Christa Stapleton is a Board Certified Behavior Analyst (BCBA) who has been dedicated to serving
+                        the special needs community since 2012. As a military spouse, she has had the privilege of
+                        working with families throughout the United States in a variety of settings, including schools,
+                        homes, and clinics. These experiences have strengthened her commitment to flexible,
+                        family-focused care. Christa earned her Master's degree in Applied Behavior Analysis from Ball
+                        State University, where she gained experience working with individuals across the lifespan.
+                        Through this journey, she discovered a deep passion for early intervention and the meaningful
+                        impact it has on children and their families.</p>
+                    <p>As co-founder of Liberty ABA Academy, Christa collaborates closely with her team to ensure that
+                        compassionate, trauma-informed, and assent-based approaches are embedded into every treatment
+                        plan. She believes strongly in individualized programming and works to ensure that each
+                        client's unique strengths and developmental needs are thoughtfully addressed. By emphasizing
+                        parent collaboration, ongoing progress monitoring, and consistent data analysis, Christa is
+                        committed to delivering the highest quality of care. Her goal is to empower clients and
+                        families while maximizing each child's potential. Known for her enthusiasm and passion, Christa
+                        often reminds her team, "We have the BEST job!"—a reflection of her genuine love for the work
+                        she does.</p>
+                </div>
+                <div class="team-bio-divider"></div>
+                <div class="team-bio">
+                    <h3>Jeff Stapleton, MBA</h3>
+                    <div class="team-role">Co-Founder</div>
+                    <p>Jeff proudly served more than 26 years in the United States Marine Corps, where he built a career
+                        grounded in leadership, service, and operational excellence. He earned a Bachelor of Science in
+                        Management from Embry&#8209;Riddle Aeronautical University and later completed a Master of
+                        Business Administration at Texas Christian University. After retiring from military service,
+                        Jeff transitioned into the aviation industry, where he spent several years further
+                        strengthening his expertise in leadership, operations, and organizational management. Through
+                        his family's involvement in autism services, he found a renewed sense of purpose and a deep
+                        passion for supporting organizations that positively impact children with autism and their
+                        families.</p>
+                    <p>Today, Jeff draws upon his extensive leadership background and business experience to help create
+                        strong systems and supportive environments that allow clinical teams to provide meaningful,
+                        high-quality, and life-changing care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- INSURANCE & FAQs -->
     <section class="insurance-faq" id="insurance">
         <div class="section-label">Insurance &amp; FAQs</div>
@@ -244,8 +348,6 @@
                     Don't see your insurance listed? Call us before assuming you're not covered. Many plans cover ABA
                     therapy — our intake team will verify your benefits at no charge before your first appointment.
                 </div>
-                <br/>
-                <a class="btn-primary" href="#contact" style="margin-top:8px;">Verify My Insurance</a>
             </div>
             <div class="faq-block">
                 <h3>Frequently Asked Questions</h3>
@@ -298,35 +400,34 @@
             <div class="contact-details">
                 <details class="contact-item contact-item--map">
                     <summary>
-                        <div class="contact-icon">📍</div>
-                        <span>123 Sample Street, Suite 100<br/>Grapevine, TX 76101</span>
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <span>4821 Merlot Ave., Suite 210<br/>Grapevine, TX 76051</span>
                         <span class="map-toggle-hint"></span>
                     </summary>
                     <div class="contact-map">
                         <iframe
                                 title="Liberty ABA Academy location map"
-                                lang="en"
-                                src="https://www.openstreetmap.org/export/embed.html?bbox=-97.1181%2C32.9143%2C-97.0381%2C32.9543&amp;layer=mapnik&amp;marker=32.9343%2C-97.0781"
+                                src="https://maps.google.com/maps?q=4821+Merlot+Ave+Grapevine+TX+76051&output=embed"
                                 allowfullscreen
                                 loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
                         <a class="map-open-link"
-                           href="https://maps.google.com/?q=32.9343,-97.0781"
+                           href="https://maps.google.com/?q=4821+Merlot+Ave+Grapevine+TX+76051"
                            target="_blank"
                            rel="noopener noreferrer">Open in maps ↗</a>
                     </div>
                 </details>
                 <div class="contact-item">
-                    <div class="contact-icon">📞</div>
-                    <span>(817) 555-0100</span>
+                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <span>(682) 439-6669</span>
                 </div>
                 <div class="contact-item">
-                    <div class="contact-icon">✉️</div>
+                    <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
                     <span><a href="mailto:christa@LibertyABAAcademy.com">christa@LibertyABAAcademy.com</a></span>
                 </div>
                 <div class="contact-item contact-item--top">
-                    <div class="contact-icon">🕐</div>
+                    <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
                     <div class="hours-grid">
                         <span>Mon</span><span>8:00am – 6:00pm</span>
                         <span>Tue</span><span>8:00am – 6:00pm</span>
@@ -340,7 +441,7 @@
             </div>
         </div>
         <form class="contact-form-wrap"
-              action="https://formsubmit.co/peter.karaganis@gmail.com"
+              action="https://formsubmit.co/christa@libertyabaacademy.com"
               method="POST">
             <input type="hidden" name="_subject" value="Tour Request — Liberty ABA Academy"/>
             <input type="hidden" name="_next"

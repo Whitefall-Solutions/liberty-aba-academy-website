@@ -42,6 +42,42 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !successModal.hasAttribute('hidden')) closeModal();
 });
 
+// Testimonial carousel
+(function () {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.testimonial-dot');
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let timer;
+
+    function goTo(index) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+    }
+
+    function advance() {
+        goTo(current + 1);
+    }
+
+    function startTimer() {
+        timer = setInterval(advance, 6000);
+    }
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            clearInterval(timer);
+            goTo(i);
+            startTimer();
+        });
+    });
+
+    startTimer();
+}());
+
 const phoneInput = document.getElementById('phone');
 phoneInput.addEventListener('input', () => {
     const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
