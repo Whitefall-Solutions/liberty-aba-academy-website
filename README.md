@@ -52,9 +52,9 @@ There is currently no automated test suite. Manual browser testing across viewpo
 
 ## Deployment
 
-The site is hosted on **GitHub Pages** from the `develop` branch.
+The site is hosted on **GitHub Pages** from the `dev` branch.
 
-To deploy, merge changes into `develop` and push. GitHub Pages will serve the updated site automatically from the repository root.
+To deploy, merge changes into `dev` and push. GitHub Pages will serve the updated site automatically from the repository root.
 
 No build step is required — all files are served as-is.
 
