@@ -220,6 +220,7 @@ nav.scrolled {
 
 /* ─── Site Banner ─── */
 .site-banner {
+    position: relative;
     margin-top: 80px;
     width: 100%;
     height: 480px;
@@ -234,6 +235,76 @@ nav.scrolled {
     object-fit: cover;
     object-position: center center;
     display: block;
+}
+
+/* ─── Banner overlay statement ─── */
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+    padding: 24px;
+    line-height: 1.1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(30, 45, 74, 0.18) 0%, rgba(30, 45, 74, 0.48) 100%);
+}
+
+.banner-line1 {
+    display: flex;
+    align-items: baseline;
+    gap: 26px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 88px);
+    font-weight: 500;
+    color: var(--white);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.lpg-word {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.lpg-word.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lpg-word + .lpg-word::before {
+    content: '★';
+    margin-right: 26px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    color: var(--white);
+}
+
+.banner-line2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(24px, 4vw, 44px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.banner-line2.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lpg-word,
+    .banner-line2 {
+        transition: none;
+    }
 }
 
 /* ─── Hero ─── */
@@ -1329,6 +1400,11 @@ footer a:hover {
         padding: 72px 40px;
     }
 
+    .site-banner {
+        height: 360px;
+        max-height: 360px;
+    }
+
     .site-banner img {
         height: 360px;
     }
@@ -1428,10 +1504,30 @@ footer a:hover {
     /* Hero */
     .site-banner {
         margin-top: 64px;
+        height: 240px;
+        max-height: 240px;
     }
 
     .site-banner img {
         height: 240px;
+    }
+
+    .banner-overlay {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .banner-line1 {
+        gap: 16px;
+        font-size: clamp(30px, 9vw, 56px);
+    }
+
+    .lpg-word + .lpg-word::before {
+        margin-right: 16px;
+    }
+
+    .banner-line2 {
+        font-size: clamp(16px, 4.4vw, 28px);
     }
 
     .hero {
@@ -1537,6 +1633,24 @@ footer a:hover {
 
 /* ─── Responsive: Small Mobile (≤ 480px) ─── */
 @media (max-width: 480px) {
+    .banner-overlay {
+        padding: 48px 16px 16px;
+    }
+
+    .banner-line1 {
+        gap: 12px;
+        font-size: clamp(26px, 8vw, 40px);
+        white-space: nowrap;
+    }
+
+    .lpg-word + .lpg-word::before {
+        margin-right: 12px;
+    }
+
+    .banner-line2 {
+        font-size: clamp(15px, 4.6vw, 24px);
+    }
+
     .services-grid {
         grid-template-columns: 1fr;
     }

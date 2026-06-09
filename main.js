@@ -78,6 +78,35 @@ document.addEventListener('keydown', e => {
     startTimer();
 }());
 
+// Banner statement reveal — words one at a time, then the second line
+(function () {
+    const overlay = document.querySelector('.banner-overlay');
+    if (!overlay) return;
+
+    const words = overlay.querySelectorAll('.lpg-word');
+    const line2 = overlay.querySelector('.banner-line2');
+    if (!words.length || !line2) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+        words.forEach(word => word.classList.add('is-visible'));
+        line2.classList.add('is-visible');
+        return;
+    }
+
+    const startDelay = 400;   // pause before the first word appears
+    const wordGap = 550;      // time between each word
+
+    requestAnimationFrame(() => {
+        words.forEach((word, i) => {
+            setTimeout(() => word.classList.add('is-visible'), startDelay + i * wordGap);
+        });
+        // Second line appears once the third word (the last) has landed
+        setTimeout(() => line2.classList.add('is-visible'), startDelay + words.length * wordGap);
+    });
+}());
+
 const phoneInput = document.getElementById('phone');
 phoneInput.addEventListener('input', () => {
     const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
