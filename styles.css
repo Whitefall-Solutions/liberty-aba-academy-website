@@ -1192,7 +1192,10 @@ footer .footer-logo {
 }
 
 footer .footer-logo img {
+    width: 64px;
     height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 footer .footer-right {
