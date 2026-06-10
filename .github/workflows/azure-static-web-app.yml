@@ -9,8 +9,9 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+# contents: write is required to push release tags
 permissions:
-  contents: read
+  contents: write
 
 # Allow only one concurrent deployment, but let in-progress release deployments finish
 concurrency:
@@ -23,6 +24,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history so existing release tags are available for version calculation
+          fetch-depth: 0
 
       - name: Deploy to Azure Static Web App
         uses: Azure/static-web-apps-deploy@v1
@@ -33,3 +37,17 @@ jobs:
           app_location: "/"
           skip_app_build: true
           skip_api_build: true
+
+      # Tags successful release deployments as yyyy.MM.dd.x, where x increments per day.
+      # The serial concurrency group above guarantees no two runs compute the same number.
+      - name: Tag release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          DATE=$(date -u +%Y.%m.%d)
+          LAST=$(git tag -l "${DATE}.*" | awk -F. '{print $4}' | sort -n | tail -1)
+          TAG="${DATE}.$(( ${LAST:-0} + 1 ))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
+          echo "Tagged release $TAG" >> "$GITHUB_STEP_SUMMARY"
