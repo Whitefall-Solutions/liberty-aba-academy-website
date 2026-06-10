@@ -1,0 +1,35 @@
+# Deploys the release version of the site to Azure Static Web Apps
+name: Deploy to Azure Static Web App
+
+on:
+  # Runs on pushes targeting the release branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Allow only one concurrent deployment, but let in-progress release deployments finish
+concurrency:
+  group: "azure-swa"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Azure Static Web App
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          # Plain static site — upload the repository root as-is, no build step
+          app_location: "/"
+          skip_app_build: true
+          skip_api_build: true
