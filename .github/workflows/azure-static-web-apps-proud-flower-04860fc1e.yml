@@ -39,12 +39,14 @@ jobs:
           skip_app_build: true
           skip_api_build: true
 
-      # Tags successful release deployments as yyyy.MM.dd.x, where x increments per day.
-      # Uses the GitHub API rather than the local clone, because the Docker-based deploy
-      # action above leaves the workspace's git state unusable by the runner user.
-      # The serial concurrency group above guarantees no two runs compute the same number,
-      # and the API rejects duplicate refs as a final backstop.
-      - name: Tag release
+      # Creates a GitHub release tagged yyyy.MM.dd.x (x increments per day) for each
+      # successful deployment, with auto-generated notes; creating the release also
+      # creates the tag. Counting and creation go through the GitHub API with an
+      # explicit -R rather than the local clone, because the Docker-based deploy action
+      # above leaves the workspace's git state unusable by the runner user.
+      # The serial concurrency group above guarantees no two runs compute the same
+      # number, and GitHub rejects a duplicate tag as a final backstop.
+      - name: Create release
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,6 +55,6 @@ jobs:
           LAST=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/${DATE}." \
             --jq '.[].ref' | awk -F. '{print $NF}' | sort -n | tail -1)
           TAG="${DATE}.$(( ${LAST:-0} + 1 ))"
-          gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
-            -f ref="refs/tags/${TAG}" -f sha="${GITHUB_SHA}"
-          echo "Tagged release $TAG" >> "$GITHUB_STEP_SUMMARY"
+          gh release create "$TAG" -R "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" --title "$TAG" --generate-notes
+          echo "Created release $TAG" >> "$GITHUB_STEP_SUMMARY"
