@@ -1,5 +1,9 @@
-# Deploys the release version of the site to Azure Static Web Apps
-name: Deploy to Azure Static Web App
+# Deploys the release version of the site to Azure Static Web Apps.
+# The workflow name and filename intentionally match what the Azure portal expects:
+# the Deployment history blade only lists runs of a workflow named
+# "Azure Static Web Apps CI/CD", and the "View workflow" link guesses the filename
+# from the app's default hostname (proud-flower-04860fc1e).
+name: Azure Static Web Apps CI/CD
 
 on:
   # Runs on pushes targeting the release branch
