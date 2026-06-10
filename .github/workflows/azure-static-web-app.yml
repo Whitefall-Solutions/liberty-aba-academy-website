@@ -24,9 +24,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          # Full history so existing release tags are available for version calculation
-          fetch-depth: 0
 
       - name: Deploy to Azure Static Web App
         uses: Azure/static-web-apps-deploy@v1
@@ -39,15 +36,19 @@ jobs:
           skip_api_build: true
 
       # Tags successful release deployments as yyyy.MM.dd.x, where x increments per day.
-      # The serial concurrency group above guarantees no two runs compute the same number.
+      # Uses the GitHub API rather than the local clone, because the Docker-based deploy
+      # action above leaves the workspace's git state unusable by the runner user.
+      # The serial concurrency group above guarantees no two runs compute the same number,
+      # and the API rejects duplicate refs as a final backstop.
       - name: Tag release
         if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           DATE=$(date -u +%Y.%m.%d)
-          LAST=$(git tag -l "${DATE}.*" | awk -F. '{print $4}' | sort -n | tail -1)
+          LAST=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/${DATE}." \
+            --jq '.[].ref' | awk -F. '{print $NF}' | sort -n | tail -1)
           TAG="${DATE}.$(( ${LAST:-0} + 1 ))"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$TAG" -m "Release $TAG"
-          git push origin "$TAG"
+          gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
+            -f ref="refs/tags/${TAG}" -f sha="${GITHUB_SHA}"
           echo "Tagged release $TAG" >> "$GITHUB_STEP_SUMMARY"
