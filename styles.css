@@ -1392,8 +1392,8 @@ footer a:hover {
         padding: 16px 32px;
     }
 
-    .nav-wordmark {
-        display: none;
+    .nav-wordmark .top {
+        font-size: 26px;
     }
 
     section {
@@ -1459,6 +1459,24 @@ footer a:hover {
 
     .nav-toggle {
         display: flex;
+    }
+
+    .nav-logo {
+        gap: 10px;
+    }
+
+    .nav-logo img {
+        height: 60px;
+    }
+
+    .nav-wordmark .top {
+        font-size: 19px;
+        letter-spacing: 0.06em;
+    }
+
+    .nav-wordmark .bottom {
+        font-size: 9px;
+        letter-spacing: 0.14em;
     }
 
     .nav-links {
@@ -1633,6 +1651,14 @@ footer a:hover {
 
 /* ─── Responsive: Small Mobile (≤ 480px) ─── */
 @media (max-width: 480px) {
+    .nav-logo img {
+        height: 52px;
+    }
+
+    .nav-wordmark .top {
+        font-size: 16px;
+    }
+
     .banner-overlay {
         padding: 48px 16px 16px;
     }
