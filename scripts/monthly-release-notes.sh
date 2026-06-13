@@ -47,14 +47,29 @@ if [[ -z "$repo" ]]; then
 fi
 
 # --- Fetch and format --------------------------------------------------------
-# Sort ascending by tag so the invoice reads chronologically. Each release becomes
-# a "### <tag> — <date>" heading followed by its release notes body.
+# Sort ascending by tag so the invoice reads chronologically. Each release is
+# reduced to a single "<tag> - <summary>" line, where <summary> is the first
+# bullet of its release notes, stripped of Markdown and any auto-generated
+# "by @user in <url>" / "Release:" boilerplate so it reads as plain English.
 output="$(
-  gh api --paginate "repos/${repo}/releases" \
-    --jq "[.[] | select(.tag_name | startswith(\"${prefix}\"))]
-          | sort_by(.tag_name)
-          | .[]
-          | \"### \(.tag_name) — \(.published_at[:10])\n\n\(.body)\n\""
+  gh api --paginate "repos/${repo}/releases?per_page=100" \
+    | jq -rs --arg prefix "$prefix" '
+        (add // [])
+        | map(select(.tag_name | startswith($prefix)))
+        | sort_by(.tag_name)
+        | .[]
+        | .tag_name as $t
+        | ((.body // "")
+           | split("\n")
+           | map(select(test("^\\s*[-*]\\s+")))
+           | (.[0] // "(no description provided)")
+           | sub("^\\s*[-*]\\s+"; "")
+           | sub("^Release:\\s*"; "")
+           | sub("\\s+by @[^ ]+ in https?://[^ ]+$"; "")
+           | gsub("`"; "")
+           | sub("\\s+$"; "")) as $s
+        | "\($t) - \($s)"
+      '
 )"
 
 if [[ -z "$output" ]]; then
@@ -63,6 +78,5 @@ if [[ -z "$output" ]]; then
 fi
 
 # --- Emit the invoice block --------------------------------------------------
-printf '# Releases — %s\n\n' "$month"
-printf 'Repository: %s\n\n' "$repo"
+printf 'Release Notes:\n'
 printf '%s\n' "$output"
