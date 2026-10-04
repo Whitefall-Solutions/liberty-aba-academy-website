@@ -4,6 +4,9 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <!-- Overrides the same-origin Referrer-Policy header Cloudflare adds: FormSubmit rejects
+         POSTs without a Referer ("Unable to submit form… browsed as HTML files"). -->
+    <meta name="referrer" content="strict-origin-when-cross-origin"/>
     <title>ABA Therapy in Grapevine, TX | Liberty ABA Academy</title>
     <meta name="description"
           content="BCBA-owned ABA therapy for children with autism in Grapevine, TX. Compassionate, evidence-based care with family involvement at every step. Schedule a tour today."/>
